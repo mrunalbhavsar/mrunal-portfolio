@@ -1,0 +1,184 @@
+.projects-section {
+  position: relative;
+}
+
+.projects-hint {
+  margin: var(--space-2) 0 0;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: clamp(var(--space-8), 7vw, var(--space-10));
+}
+
+.projects-header .section-title {
+  font-size: clamp(2.5rem, 5.2vw, 4rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+/* Open diagonal alternating flow — zero boxes, zero cards, zero borders */
+.projects-diagonal {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(var(--space-8), 8vw, 7rem);
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.project-ghost--lavender {
+  --proj-rgb: var(--rgb-lavender);
+}
+
+.project-ghost--sky {
+  --proj-rgb: var(--rgb-sky);
+}
+
+.project-ghost--pink {
+  --proj-rgb: var(--rgb-pink);
+}
+
+.project-ghost {
+  max-width: 560px;
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.985);
+  filter: blur(16px);
+  text-shadow: 0 0 28px rgba(var(--proj-rgb), 0.7);
+  will-change: opacity, transform, filter;
+}
+
+.project-ghost--left {
+  justify-self: start;
+  text-align: left;
+}
+
+.project-ghost--right {
+  justify-self: end;
+  text-align: right;
+}
+
+.project-ghost.is-materialized {
+  animation: ghost-materialize 1.45s cubic-bezier(0.22, 1, 0.36, 1) var(--ghost-delay, 0ms) forwards;
+}
+
+@keyframes ghost-materialize {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.985);
+    filter: blur(16px);
+    text-shadow: 0 0 34px rgba(var(--proj-rgb), 0.78);
+  }
+  42% {
+    opacity: 0.62;
+    filter: blur(6px);
+    text-shadow: 0 0 26px rgba(var(--proj-rgb), 0.62);
+  }
+  78% {
+    opacity: 0.94;
+    filter: blur(1px);
+    text-shadow: 0 0 12px rgba(var(--proj-rgb), 0.24);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+    text-shadow: 0 0 0 rgba(var(--proj-rgb), 0);
+  }
+}
+
+.project-ghost-meta {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: var(--space-3);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.project-ghost--right .project-ghost-meta {
+  justify-content: flex-end;
+}
+
+.project-ghost-dot {
+  color: rgba(var(--proj-rgb), 1);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.project-ghost-title {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+  transition: transform 280ms var(--ease-out), opacity 240ms var(--ease-out);
+}
+
+.project-ghost:hover .project-ghost-title {
+  transform: translateY(-2px);
+}
+
+.project-ghost-description {
+  max-width: 68ch;
+  margin: 0;
+  font-size: clamp(1rem, 1.55vw, 1.15rem);
+  line-height: 1.78;
+  color: var(--text-secondary);
+}
+
+.project-ghost-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.project-ghost--right .project-ghost-links {
+  justify-content: flex-end;
+}
+
+.project-btn {
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  font-size: 0.88rem;
+}
+
+/* Mobile: readable left-aligned stack with smooth staggered reveal */
+@media (max-width: 760px) {
+  .projects-diagonal {
+    gap: var(--space-8);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .project-ghost,
+  .project-ghost--left,
+  .project-ghost--right {
+    justify-self: stretch;
+    text-align: left;
+    max-width: 100%;
+  }
+
+  .project-ghost--right .project-ghost-meta,
+  .project-ghost--right .project-ghost-links {
+    justify-content: flex-start;
+  }
+}
+
+/* Respect reduced motion: show immediately with zero blur or animation */
+@media (prefers-reduced-motion: reduce) {
+  .project-ghost {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    text-shadow: none;
+    animation: none !important;
+  }
+}

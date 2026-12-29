@@ -1,0 +1,227 @@
+/* Realistic glossy liquid-glass blobs, spheres, pebbles & bubbles */
+
+.liquid-glass {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.liquid-glass-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background:
+    radial-gradient(
+      circle at 28% 24%,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.25) 28%,
+      rgba(var(--tone-rgb), 0.36) 56%,
+      rgba(var(--tone-rgb-2), 0.42) 84%,
+      rgba(255, 255, 255, 0.65) 100%
+    );
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  box-shadow:
+    0 24px 54px -18px rgba(var(--tone-rgb), 0.55),
+    0 12px 26px -12px rgba(42, 40, 62, 0.14),
+    inset 0 8px 20px rgba(255, 255, 255, 0.72),
+    inset 0 -14px 28px rgba(var(--tone-rgb-2), 0.36),
+    inset 0 -2px 6px rgba(255, 255, 255, 0.85);
+  animation: lg-float var(--lg-duration, 11s) ease-in-out infinite;
+  animation-delay: var(--lg-delay, 0s);
+}
+
+/* Inner swirling liquid core */
+.liquid-glass-core {
+  position: absolute;
+  inset: 10%;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      circle at 70% 74%,
+      rgba(var(--tone-rgb-2), 0.55) 0%,
+      transparent 54%
+    ),
+    radial-gradient(
+      circle at 28% 68%,
+      rgba(var(--tone-rgb), 0.42) 0%,
+      transparent 50%
+    );
+  filter: blur(10px);
+  opacity: 0.9;
+  animation: lg-swirl calc(var(--lg-duration, 11s) * 1.15) ease-in-out infinite alternate;
+}
+
+/* Sharp glossy reflection highlight */
+.liquid-glass-shine {
+  position: absolute;
+  top: 10%;
+  left: 14%;
+  width: 44%;
+  height: 26%;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.25) 65%,
+    transparent 100%
+  );
+  filter: blur(1px);
+}
+
+/* Secondary rim caustic */
+.liquid-glass-rim {
+  position: absolute;
+  bottom: 10%;
+  right: 14%;
+  width: 30%;
+  height: 16%;
+  border-radius: 50%;
+  transform: rotate(-24deg);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(var(--tone-rgb-2), 0.2) 60%,
+    transparent 100%
+  );
+  filter: blur(2px);
+}
+
+/* Shape variants */
+.liquid-glass--blob .liquid-glass-inner {
+  border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+  animation:
+    lg-float var(--lg-duration, 12s) ease-in-out infinite,
+    lg-morph 14s ease-in-out infinite;
+}
+
+.liquid-glass--pebble .liquid-glass-inner {
+  border-radius: 58% 42% 46% 54% / 52% 56% 44% 48%;
+  animation:
+    lg-float-alt var(--lg-duration, 10s) ease-in-out infinite,
+    lg-morph-alt 16s ease-in-out infinite;
+}
+
+.liquid-glass--sphere .liquid-glass-inner {
+  border-radius: 50%;
+  animation: lg-float var(--lg-duration, 9.5s) ease-in-out infinite;
+}
+
+.liquid-glass--bubble .liquid-glass-inner {
+  border-radius: 50%;
+  border-width: 1px;
+  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(12px) saturate(150%);
+  box-shadow:
+    0 12px 26px -10px rgba(var(--tone-rgb), 0.45),
+    inset 0 4px 10px rgba(255, 255, 255, 0.9),
+    inset 0 -5px 12px rgba(var(--tone-rgb-2), 0.34);
+  animation: lg-bubble-drift var(--lg-duration, 8s) ease-in-out infinite;
+}
+
+/* Colour tones */
+.liquid-glass--lavender {
+  --tone-rgb: var(--rgb-lavender);
+  --tone-rgb-2: var(--rgb-pink);
+}
+
+.liquid-glass--sky {
+  --tone-rgb: var(--rgb-sky);
+  --tone-rgb-2: var(--rgb-mint);
+}
+
+.liquid-glass--pink {
+  --tone-rgb: var(--rgb-pink);
+  --tone-rgb-2: var(--rgb-peach);
+}
+
+.liquid-glass--mint {
+  --tone-rgb: var(--rgb-mint);
+  --tone-rgb-2: var(--rgb-sky);
+}
+
+.liquid-glass--peach {
+  --tone-rgb: var(--rgb-peach);
+  --tone-rgb-2: var(--rgb-pink);
+}
+
+.liquid-glass--iris {
+  --tone-rgb: var(--rgb-lavender);
+  --tone-rgb-2: var(--rgb-sky);
+}
+
+/* Organic animations */
+@keyframes lg-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6px, -14px, 0) rotate(3deg);
+  }
+}
+
+@keyframes lg-float-alt {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(-8px, -11px, 0) rotate(-3.5deg);
+  }
+}
+
+@keyframes lg-bubble-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4px, -10px, 0) scale(1.04);
+  }
+}
+
+@keyframes lg-swirl {
+  0% {
+    transform: rotate(-8deg) scale(1);
+  }
+  100% {
+    transform: rotate(12deg) scale(1.06);
+  }
+}
+
+@keyframes lg-morph {
+  0%,
+  100% {
+    border-radius: 44% 56% 52% 48% / 48% 42% 58% 52%;
+  }
+  33% {
+    border-radius: 52% 48% 40% 60% / 56% 48% 52% 44%;
+  }
+  66% {
+    border-radius: 40% 60% 56% 44% / 44% 58% 42% 56%;
+  }
+}
+
+@keyframes lg-morph-alt {
+  0%,
+  100% {
+    border-radius: 58% 42% 46% 54% / 52% 56% 44% 48%;
+  }
+  50% {
+    border-radius: 45% 55% 60% 40% / 42% 46% 54% 58%;
+  }
+}
+
+@media (max-width: 720px) {
+  .liquid-glass {
+    transform: none;
+  }
+}

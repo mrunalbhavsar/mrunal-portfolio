@@ -1,0 +1,235 @@
+/* Global realistic 3D transparent glass spheres */
+
+.floating-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+}
+
+.glass-bubble {
+  position: absolute;
+  transform: translate3d(-50%, -50%, 0);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Depth-of-field layering */
+.glass-bubble--front {
+  opacity: 0.98;
+}
+
+.glass-bubble--mid {
+  opacity: 0.92;
+}
+
+.glass-bubble--far {
+  opacity: 0.78;
+  filter: blur(0.6px);
+}
+
+/* Main transparent 3D glass shell */
+.gb-sphere {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  /* Rich, bright liquid-glass body with clear specular depth */
+  background:
+    radial-gradient(
+      circle at 33% 26%,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.28) 20%,
+      rgba(var(--tone-a), 0.34) 44%,
+      rgba(var(--tone-a), 0.56) 68%,
+      rgba(var(--tone-b), 0.78) 90%,
+      rgba(var(--tone-a), 0.88) 100%
+    );
+  backdrop-filter: blur(6px) saturate(185%);
+  -webkit-backdrop-filter: blur(6px) saturate(185%);
+  box-shadow:
+    /* Vivid soft tinted floating shadow */
+    16px 32px 52px -16px rgba(var(--tone-a), 0.68),
+    8px 18px 34px -14px rgba(var(--tone-b), 0.45),
+    /* Outer delicate Fresnel halo */
+    0 0 0 1px rgba(255, 255, 255, 0.55),
+    /* Inner thick glass rim depth */
+    inset 0 8px 20px rgba(255, 255, 255, 0.9),
+    inset 10px 14px 34px rgba(var(--tone-a), 0.46),
+    inset -14px -22px 42px rgba(var(--tone-b), 0.66),
+    inset 0 -4px 10px rgba(255, 255, 255, 0.94);
+}
+
+/* Thin-film iridescent dispersion ring around the curved edge */
+.gb-iridescence {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 215deg at 50% 50%,
+    rgba(var(--rgb-lavender), 0.88),
+    rgba(var(--rgb-sky), 0.84),
+    rgba(var(--rgb-mint), 0.78),
+    rgba(var(--rgb-peach), 0.82),
+    rgba(var(--rgb-pink), 0.9),
+    rgba(var(--rgb-lavender), 0.88)
+  );
+  -webkit-mask: radial-gradient(
+    circle at 50% 50%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.45) 72%,
+    rgba(0, 0, 0, 0.98) 96%,
+    transparent 100%
+  );
+  mask: radial-gradient(
+    circle at 50% 50%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.45) 72%,
+    rgba(0, 0, 0, 0.98) 96%,
+    transparent 100%
+  );
+  mix-blend-mode: multiply;
+  opacity: 0.72;
+}
+
+/* Subtle curved refraction bands inside the sphere */
+.gb-refraction {
+  position: absolute;
+  inset: 5%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      ellipse 72% 48% at 64% 80%,
+      rgba(var(--tone-b), 0.68) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 56% 36% at 22% 66%,
+      rgba(var(--tone-a), 0.62) 0%,
+      transparent 72%
+    );
+  filter: blur(6px);
+}
+
+/* Curved studio window specular highlight (strong 3D realism cue) */
+.gb-window-reflection {
+  position: absolute;
+  top: 10%;
+  left: 16%;
+  width: 34%;
+  height: 22%;
+  border-radius: 50%;
+  transform: rotate(-32deg);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.98) 0%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(0.6px);
+}
+
+/* Crisp pinpoint secondary specular glint */
+.gb-glint {
+  position: absolute;
+  top: 28%;
+  left: 13%;
+  width: 7%;
+  height: 7%;
+  min-width: 4px;
+  min-height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, 0.72);
+}
+
+/* Opposite-side focused caustic reflection (light exiting the glass) */
+.gb-caustic {
+  position: absolute;
+  bottom: 9%;
+  right: 13%;
+  width: 38%;
+  height: 18%;
+  border-radius: 50%;
+  transform: rotate(-28deg);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(var(--tone-b), 0.28) 54%,
+    transparent 100%
+  );
+  filter: blur(2.2px);
+}
+
+/* Deeper, brighter pastel optical tint pairings */
+.glass-tone--lavender {
+  --tone-a: 152, 110, 252;
+  --tone-b: 252, 112, 178;
+}
+
+.glass-tone--sky {
+  --tone-a: 62, 184, 240;
+  --tone-b: 92, 214, 176;
+}
+
+.glass-tone--pink {
+  --tone-a: 252, 108, 172;
+  --tone-b: 255, 174, 96;
+}
+
+.glass-tone--mint {
+  --tone-a: 74, 206, 162;
+  --tone-b: 76, 192, 240;
+}
+
+.glass-tone--peach {
+  --tone-a: 255, 168, 86;
+  --tone-b: 252, 112, 172;
+}
+
+.glass-tone--iris {
+  --tone-a: 144, 112, 252;
+  --tone-b: 66, 188, 242;
+}
+
+/* Keep all page sections and interactions cleanly above the bubble stage */
+#main-content,
+.footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile scaling for lighter, cleaner composition */
+@media (max-width: 760px) {
+  .glass-bubble--front {
+    opacity: 0.62;
+    transform: translate3d(-50%, -50%, 0) scale(0.68);
+  }
+
+  .glass-bubble--mid {
+    opacity: 0.54;
+    transform: translate3d(-50%, -50%, 0) scale(0.76);
+  }
+
+  .glass-bubble--far {
+    opacity: 0.4;
+  }
+
+  .gb-sphere {
+    backdrop-filter: blur(2px) saturate(130%);
+    -webkit-backdrop-filter: blur(2px) saturate(130%);
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .glass-bubble {
+    will-change: auto;
+  }
+}

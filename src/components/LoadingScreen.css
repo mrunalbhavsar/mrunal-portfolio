@@ -1,0 +1,138 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 65% 55% at 24% 28%, rgba(var(--rgb-lavender), 0.2), transparent 65%),
+    radial-gradient(ellipse 55% 50% at 78% 70%, rgba(var(--rgb-sky), 0.2), transparent 65%),
+    linear-gradient(160deg, var(--bg-ivory) 0%, var(--bg-ivory-warm) 100%);
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 300ms var(--ease-in), visibility 300ms var(--ease-in);
+}
+
+.loading-screen.is-exiting {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-orb-1 {
+  width: 240px;
+  height: 240px;
+  top: 10%;
+  left: 8%;
+  opacity: 0.72;
+}
+
+.loader-orb-2 {
+  width: 160px;
+  height: 160px;
+  bottom: 12%;
+  right: 10%;
+  opacity: 0.75;
+}
+
+.loader-orb-3 {
+  width: 72px;
+  height: 72px;
+  top: 24%;
+  right: 22%;
+  opacity: 0.85;
+}
+
+.loading-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  text-align: center;
+}
+
+.loading-name-wrap {
+  margin: 0;
+  overflow: hidden;
+}
+
+.loading-name {
+  display: inline-block;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  animation: loader-reveal 750ms var(--ease-out) both;
+}
+
+.loading-track {
+  position: relative;
+  width: 190px;
+  height: 6px;
+  padding: 1px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 6px 18px -6px rgba(42, 40, 62, 0.14),
+    inset 0 1px 2px rgba(42, 40, 62, 0.08);
+  overflow: hidden;
+}
+
+.loading-track-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    90deg,
+    var(--pastel-lavender) 0%,
+    var(--pastel-pink) 35%,
+    var(--pastel-sky) 70%,
+    var(--pastel-mint) 100%
+  );
+  transform-origin: left center;
+  animation: loader-fill 1000ms var(--ease-out) forwards;
+}
+
+@keyframes loader-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loader-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .loader-orb-1 {
+    width: 160px;
+    height: 160px;
+  }
+
+  .loader-orb-2 {
+    width: 110px;
+    height: 110px;
+  }
+
+  .loader-orb-3 {
+    width: 52px;
+    height: 52px;
+  }
+}

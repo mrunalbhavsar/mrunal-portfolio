@@ -1,0 +1,85 @@
+/*
+ * Mrunal Bhavsar Portfolio — Liquid Glassmorphism Design Tokens
+ * Soft off-white / warm ivory canvas with glossy pastel liquid glass.
+ */
+
+:root {
+  /* Soft ivory / warm off-white canvas */
+  --bg-ivory: #faf8f5;
+  --bg-ivory-warm: #f3efe9;
+  --bg-ivory-soft: #f7f4ef;
+
+  /* Charcoal typography */
+  --text-primary: #1e2028;
+  --text-secondary: #4e5363;
+  --text-muted: #6c7282;
+
+  /* Primary decorative pastel palette */
+  --pastel-lavender: #b99aff;
+  --pastel-sky: #82d5f4;
+  --pastel-pink: #ff9fcb;
+  --pastel-mint: #91e2c4;
+  --pastel-peach: #ffd09a;
+
+  /* RGB helpers for layered glass transparency */
+  --rgb-lavender: 185, 154, 255;
+  --rgb-sky: 130, 213, 244;
+  --rgb-pink: 255, 159, 203;
+  --rgb-mint: 145, 226, 196;
+  --rgb-peach: 255, 208, 154;
+
+  /* Liquid glass surface tokens */
+  --glass-bg: rgba(255, 255, 255, 0.56);
+  --glass-bg-strong: rgba(255, 255, 255, 0.72);
+  --glass-bg-subtle: rgba(255, 255, 255, 0.38);
+  --glass-border: rgba(255, 255, 255, 0.88);
+  --glass-border-soft: rgba(30, 32, 40, 0.06);
+  --glass-blur: blur(22px) saturate(160%);
+  --glass-blur-soft: blur(14px) saturate(145%);
+
+  --glass-shadow:
+    0 18px 44px -18px rgba(42, 40, 62, 0.14),
+    0 4px 14px -4px rgba(42, 40, 62, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
+
+  --glass-shadow-hover:
+    0 28px 56px -18px rgba(42, 40, 62, 0.19),
+    0 8px 20px -6px rgba(42, 40, 62, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+
+  /* Layout */
+  --container-max: 1120px;
+  --nav-offset: 92px;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-10: 4.5rem;
+  --space-12: 6.5rem;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: 160ms var(--ease-out);
+  --transition-base: 260ms var(--ease-out);
+  --transition-slow: 300ms var(--ease-out);
+}
