@@ -208,22 +208,22 @@
 /* Mobile scaling for lighter, cleaner composition */
 @media (max-width: 760px) {
   .glass-bubble--front {
-    opacity: 0.62;
-    transform: translate3d(-50%, -50%, 0) scale(0.68);
+    opacity: 0.56;
+    transform: translate3d(-50%, -50%, 0) scale(0.62);
   }
 
   .glass-bubble--mid {
-    opacity: 0.54;
-    transform: translate3d(-50%, -50%, 0) scale(0.76);
+    opacity: 0.48;
+    transform: translate3d(-50%, -50%, 0) scale(0.7);
   }
 
   .glass-bubble--far {
-    opacity: 0.4;
+    opacity: 0.36;
   }
 
   .gb-sphere {
-    backdrop-filter: blur(2px) saturate(130%);
-    -webkit-backdrop-filter: blur(2px) saturate(130%);
+    backdrop-filter: blur(2px) saturate(135%);
+    -webkit-backdrop-filter: blur(2px) saturate(135%);
   }
 }
 

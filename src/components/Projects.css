@@ -67,16 +67,19 @@
     filter: blur(16px);
     text-shadow: 0 0 34px rgba(var(--proj-rgb), 0.78);
   }
+
   42% {
     opacity: 0.62;
     filter: blur(6px);
     text-shadow: 0 0 26px rgba(var(--proj-rgb), 0.62);
   }
+
   78% {
     opacity: 0.94;
     filter: blur(1px);
     text-shadow: 0 0 12px rgba(var(--proj-rgb), 0.24);
   }
+
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
@@ -149,13 +152,22 @@
 
 /* Mobile: readable left-aligned stack with smooth staggered reveal */
 @media (max-width: 760px) {
-  .projects-diagonal {
-    gap: var(--space-8);
+  .projects-header .section-title {
+    font-size: clamp(2rem, 8.2vw, 2.7rem);
   }
 
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .projects-diagonal {
+    gap: 3.25rem;
+  }
+
+  .project-ghost-title {
+    font-size: clamp(1.7rem, 7.2vw, 2.35rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .project-ghost-description {
+    font-size: 0.96rem;
+    line-height: 1.7;
   }
 
   .project-ghost,

@@ -430,8 +430,24 @@
 }
 
 @media (max-width: 640px) {
+  .education-focus-heading .focus-word {
+    font-size: clamp(2rem, 8.2vw, 2.7rem);
+  }
+
   .education-card {
-    padding: var(--space-5);
+    padding: 1.25rem;
+  }
+
+  .education-card-row {
+    align-items: flex-start;
+  }
+
+  .education-institution {
+    font-size: 1.25rem;
+  }
+
+  .edu-cert-frame-wrap {
+    aspect-ratio: 4 / 3;
   }
 
   .cert-lightbox {
@@ -443,7 +459,11 @@
     padding: var(--space-4);
   }
 
+  .edu-cert-actions {
+    flex-direction: column;
+  }
+
   .edu-cert-actions .cert-action-btn {
-    flex: 1 1 auto;
+    width: 100%;
   }
 }

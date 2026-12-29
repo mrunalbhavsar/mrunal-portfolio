@@ -144,3 +144,47 @@
     scale: 0.975;
   }
 }
+
+@media (max-width: 480px) {
+  .agent-relay {
+    font-size: 13px;
+  }
+
+  .agent-relay__source {
+    width: 46px;
+    height: 46px;
+    border-radius: 15px;
+  }
+
+  .agent-relay__source svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .agent-relay__label {
+    font-size: 11px;
+    top: calc(100% + 6px);
+  }
+
+  .agent-relay__list {
+    flex: 0 0 68%;
+  }
+
+  .agent-relay__option {
+    gap: 8px;
+    padding: 4px 10px 4px 5px;
+    border-radius: 14px;
+  }
+
+  .agent-relay__mark {
+    border-radius: 10px;
+  }
+
+  .agent-relay__task {
+    font-size: 11px;
+  }
+
+  .agent-relay__indicator {
+    display: none;
+  }
+}

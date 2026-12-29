@@ -211,6 +211,40 @@
 }
 
 @media (max-width: 480px) {
+  .hero {
+    padding-top: calc(var(--nav-offset) + 0.5rem);
+    padding-bottom: var(--space-6);
+  }
+
+  .hero-name {
+    font-size: clamp(1.72rem, 8.2vw, 2.35rem);
+    line-height: 1.1;
+  }
+
+  .hero-name-rotate-row {
+    gap: 0.2em;
+  }
+
+  .hero-tagline {
+    font-size: 1.04rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-intro {
+    font-size: 0.96rem;
+    line-height: 1.66;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero-visual {
+    max-width: 240px;
+    aspect-ratio: 1.2 / 1;
+  }
+
+  .hero-sphere-wrap {
+    transform: translate3d(-50%, -50%, 0) scale(0.56);
+  }
+
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
@@ -218,5 +252,6 @@
 
   .btn.hero-cta {
     width: 100%;
+    min-height: 48px;
   }
 }
