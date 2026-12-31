@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { aboutData } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
 import DecryptedText from './DecryptedText';
 import './About.css';
 
-export default function About() {
+function About() {
   const [headerRef, headerVisible] = useReveal();
   const [leftRef, leftVisible] = useReveal();
   const [rightRef, rightVisible] = useReveal();
@@ -15,7 +16,6 @@ export default function About() {
           ref={headerRef}
           className={`section-header about-header reveal${headerVisible ? ' is-visible' : ''}`}
         >
-          <span className="section-eyebrow">{aboutData.eyebrow}</span>
           <h2 id="about-heading" className="section-title about-headline">
             <span className="about-headline-top">
               <DecryptedText
@@ -87,3 +87,5 @@ export default function About() {
     </section>
   );
 }
+
+export default memo(About);

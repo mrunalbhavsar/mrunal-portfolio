@@ -105,7 +105,7 @@ export default function AgentRelay({
   return (
     <div
       className={`agent-relay ${className}`}
-      style={{ width, gap: 0, ...styleFor(selected) }}
+      style={{ width: '100%', maxWidth: width, gap: 0, ...styleFor(selected) }}
       role="radiogroup"
       aria-label="Select education stage"
       aria-disabled={disabled}
@@ -182,7 +182,7 @@ export default function AgentRelay({
               tabIndex={active || (selected?.disabled && available[0] === a) ? 0 : -1}
               disabled={disabled || a.disabled}
               className="agent-relay__option"
-              style={{ ...styleFor(a), height }}
+              style={{ ...styleFor(a), '--ar-opt-height': `${height}px` }}
               onPointerEnter={e => {
                 if (e.pointerType === 'mouse') choose(a);
               }}

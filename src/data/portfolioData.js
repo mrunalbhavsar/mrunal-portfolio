@@ -23,12 +23,12 @@ export const heroData = {
   name: 'Mrunal Bhavsar.',
   tagline: 'Creative mind. Digital experiences.',
   introductionLines: [
-    "I'm a BCA student passionate about frontend development and creative web design.",
+    "I'm a frontend developer & designer passionate about crafting clean, interactive web experiences.",
     'I love transforming ideas into modern, engaging, and user-friendly digital experiences.',
   ],
   primaryCta: {
     label: 'View My Work',
-    href: '#work',
+    href: '/projects',
   },
   secondaryCta: {
     label: 'Contact Me',
@@ -42,7 +42,7 @@ export const aboutData = {
   headingBottom: 'digital vibes',
   subheading: 'Who is Mrunal?',
   paragraphs: [
-    "Hey! I'm Mrunal Bhavsar, a second-year BCA student with a creative mindset and a strong interest in frontend development and web design.",
+    "Hey! I'm Mrunal Bhavsar, a frontend developer and UI designer with a creative mindset and a strong interest in building modern web experiences.",
     'I enjoy exploring new ideas, experimenting with designs, and creating beautiful, user-friendly websites. I love being creative, learning new things, and turning simple ideas into meaningful digital experiences.',
     'For me, creativity is not just about how things look, but also about how they work and make people feel.',
   ],
@@ -84,7 +84,6 @@ export const educationData = {
       institution: 'IMRD College, Shirpur',
       qualification: 'Bachelor of Computer Applications (BCA)',
       accent: 'pink',
-      status: 'Second Year: Currently Pursuing',
       highlights: [{ label: 'First Year', value: '9.82 CGPA' }],
     },
     {
@@ -97,6 +96,9 @@ export const educationData = {
       accent: 'mint',
       isInternship: true,
       certificateUrl: '/certificates/infosys-certificate.pdf',
+      certificateImageUrl: '/certificates/infosys-certificate.webp',
+      certificateWidth: 1920,
+      certificateHeight: 1357,
       certificateFileName: 'Infosys-Internship-Certificate.pdf',
       highlights: [],
     },
@@ -157,7 +159,7 @@ export const projectsData = {
       accent: 'lavender',
       description:
         'A modern and professional resume website designed to showcase personal information, skills, education, and professional details in an attractive way.',
-      liveDemoUrl: '',
+      liveDemoUrl: 'https://resumzy.vercel.app',
       viewProjectUrl: '',
     },
     {
@@ -179,7 +181,7 @@ export const projectsData = {
       accent: 'pink',
       description:
         'An interactive 3D website focused on creative visuals, engaging interactions, and an immersive browsing experience.',
-      liveDemoUrl: '',
+      liveDemoUrl: 'https://chicken-dum-biryani-3d.vercel.app',
       viewProjectUrl: '',
     },
   ],

@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'motion/react';
 import { educationData } from '../data/portfolioData';
 import AgentRelay from './AgentRelay';
-import TrueFocus from './TrueFocus';
+import TechText from './TechText';
+import ActionButton from './ui/ActionButton';
 import './Education.css';
 
 const ACCENT_HEX = {
@@ -80,21 +81,25 @@ function CertificateLightbox({ item, onClose }) {
           </div>
 
           <div className="cert-lightbox-actions">
-            <a
-              href={item.certificateUrl}
+            <ActionButton
+              as="a"
+              variant="secondary"
+              href={item.certificateImageUrl || item.certificateUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-secondary cert-action-btn"
             >
-              Open Original
-            </a>
-            <a
+              Open Full Image
+            </ActionButton>
+            <ActionButton
+              as="a"
+              variant="primary"
               href={item.certificateUrl}
               download={item.certificateFileName}
               className="btn btn-primary cert-action-btn"
             >
-              Download
-            </a>
+              Download PDF
+            </ActionButton>
             <button
               type="button"
               className="cert-close-btn"
@@ -107,11 +112,22 @@ function CertificateLightbox({ item, onClose }) {
         </div>
 
         <div className="cert-lightbox-frame-wrap">
-          <iframe
-            src={`${item.certificateUrl}#view=FitH`}
-            title={`${item.title} Certificate Preview`}
-            className="cert-lightbox-frame"
-          />
+          {item.certificateImageUrl ? (
+            <img
+              src={item.certificateImageUrl}
+              alt={`${item.title} Certificate`}
+              width={item.certificateWidth || 1920}
+              height={item.certificateHeight || 1357}
+              decoding="async"
+              className="cert-lightbox-img"
+            />
+          ) : (
+            <iframe
+              src={`${item.certificateUrl}#view=FitH`}
+              title={`${item.title} Certificate Preview`}
+              className="cert-lightbox-frame"
+            />
+          )}
         </div>
       </div>
     </div>,
@@ -143,12 +159,12 @@ export default function Education() {
     educationData.items.find((item) => item.id === selectedId) || educationData.items[0];
   const hasCertificate = Boolean(activeItem.certificateUrl);
 
-  const handleSelect = (id) => {
+  const handleSelect = useCallback((id) => {
     setSelectedId(id);
     if (id !== 'infosys-internship') {
       setExpanded(false);
     }
-  };
+  }, []);
 
   return (
     <section id="education" className="section education-section" aria-labelledby="education-heading">
@@ -160,24 +176,32 @@ export default function Education() {
           animate={headerVisible || reduceMotion ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="section-eyebrow">{educationData.eyebrow}</span>
           <h2 id="education-heading" className="section-title education-focus-heading">
-            <TrueFocus
-              sentence={educationData.heading}
-              manualMode={false}
-              focusStyle="brackets"
-              easing="smooth"
-              order="sequential"
-              blurAmount={4}
-              focusScale={1.03}
-              unfocusedOpacity={0.62}
-              borderColor="#986efc"
-              glowColor="rgba(152, 110, 252, 0.35)"
-              cornerSize={16}
-              borderWidth={3}
-              animationDuration={0.45}
-              pauseBetweenAnimations={1.1}
-            />
+            <span className="sr-only">{educationData.heading}</span>
+            <span className="education-tech-heading-wrap" aria-hidden="true">
+              <TechText
+                text={educationData.heading}
+                fontFamily="'Plus Jakarta Sans', system-ui, sans-serif"
+                fontWeight={800}
+                fontSize={72}
+                letterSpacing={-0.035}
+                color="#1b2234"
+                accentColor="#5f46e0"
+                align="left"
+                reach={170}
+                lineStyle="dashed"
+                reveal="letter"
+                specks={12}
+                selection={true}
+                labels={true}
+                draggable={true}
+                bounce={0.35}
+                sweep={true}
+                speed={0.95}
+                clickKick={true}
+                guides={false}
+              />
+            </span>
           </h2>
         </motion.div>
 
@@ -199,10 +223,10 @@ export default function Education() {
               <motion.article
                 key={activeItem.id}
                 className={`education-card education-card--${activeItem.accent} glass-surface`}
-                initial={reduceMotion ? false : { opacity: 0, y: 14, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -10, filter: 'blur(4px)' }}
-                transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               >
                 <div className="education-card-row">
                   <div className="education-card-main">
@@ -263,13 +287,27 @@ export default function Education() {
                     <div className="edu-cert-accordion-inner">
                       <div className="edu-cert-preview">
                         <div className="edu-cert-frame-wrap">
-                          <iframe
-                            src={`${activeItem.certificateUrl}#toolbar=0&navpanes=0&view=FitH`}
-                            title={`${activeItem.title} Certificate`}
-                            className="edu-cert-frame"
-                            loading="lazy"
-                            tabIndex={expanded ? 0 : -1}
-                          />
+                          {activeItem.certificateImageUrl ? (
+                            <img
+                              src={activeItem.certificateImageUrl}
+                              alt={`${activeItem.title} Certificate`}
+                              width={activeItem.certificateWidth || 1920}
+                              height={activeItem.certificateHeight || 1357}
+                              loading="eager"
+                              decoding="async"
+                              className="edu-cert-img"
+                            />
+                          ) : (
+                            expanded && (
+                              <iframe
+                                src={`${activeItem.certificateUrl}#toolbar=0&navpanes=0&view=FitH`}
+                                title={`${activeItem.title} Certificate`}
+                                className="edu-cert-frame"
+                                loading="lazy"
+                                tabIndex={0}
+                              />
+                            )
+                          )}
                           <button
                             type="button"
                             className="edu-cert-enlarge-overlay"
@@ -282,31 +320,36 @@ export default function Education() {
                         </div>
 
                         <div className="edu-cert-actions">
-                          <button
+                          <ActionButton
                             type="button"
+                            variant="secondary"
                             className="btn btn-secondary cert-action-btn"
                             onClick={() => setLightboxOpen(true)}
                             tabIndex={expanded ? 0 : -1}
                           >
                             View Larger
-                          </button>
-                          <a
-                            href={activeItem.certificateUrl}
+                          </ActionButton>
+                          <ActionButton
+                            as="a"
+                            variant="secondary"
+                            href={activeItem.certificateImageUrl || activeItem.certificateUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="btn btn-secondary cert-action-btn"
                             tabIndex={expanded ? 0 : -1}
                           >
-                            Open Original
-                          </a>
-                          <a
+                            Open Full Image
+                          </ActionButton>
+                          <ActionButton
+                            as="a"
+                            variant="primary"
                             href={activeItem.certificateUrl}
                             download={activeItem.certificateFileName}
                             className="btn btn-primary cert-action-btn"
                             tabIndex={expanded ? 0 : -1}
                           >
-                            Download
-                          </a>
+                            Download PDF
+                          </ActionButton>
                         </div>
                       </div>
                     </div>

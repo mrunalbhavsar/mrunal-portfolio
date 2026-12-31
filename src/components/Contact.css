@@ -1,6 +1,6 @@
 .contact-section {
   position: relative;
-  padding-bottom: var(--space-12);
+  padding-bottom: clamp(var(--space-12), 16svh, 190px);
 }
 
 .contact-orb-1 {
@@ -28,37 +28,58 @@
 }
 
 .contact-content {
-  max-width: 720px;
+  width: 100%;
+  max-width: 100%;
   margin-inline: auto;
   text-align: center;
 }
 
 .contact-heading {
-  margin-bottom: var(--space-4);
+  font-size: var(--type-display);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  margin-bottom: var(--space-3);
 }
 
 .contact-description {
-  max-width: 560px;
-  margin: 0 auto var(--space-8);
-  font-size: clamp(1.05rem, 1.7vw, 1.2rem);
-  line-height: 1.7;
+  max-width: 52ch;
+  margin: 0 auto var(--space-6);
+  font-size: var(--type-body);
+  line-height: 1.6;
   color: var(--text-secondary);
 }
 
 .contact-email-card {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
+  width: min(100%, 780px);
+  max-width: 780px;
+  margin: 0 auto var(--space-6);
   padding: var(--space-4) var(--space-5);
-  margin-bottom: var(--space-6);
   border-radius: var(--radius-xl);
   overflow: visible;
+  transition: transform 240ms var(--ease-spring), box-shadow var(--transition-base);
+}
+
+.contact-email-card::before {
+  border-radius: inherit;
 }
 
 .contact-email-card::after {
   content: none;
+}
+
+/* Inner sheen layer stays clipped to the card radius while tooltip/burst/venom stay unclipped */
+.contact-email-card .contact-email-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
 }
 
 .contact-email-card:hover {
@@ -107,7 +128,7 @@
   transform: rotate(-8deg) scale(1.06);
 }
 
-/* Principle 15: Secondary Action — checkmark draws itself on copy */
+/* Secondary Action — checkmark draws itself on copy */
 .icon-check-draw polyline {
   stroke-dasharray: 24;
   stroke-dashoffset: 24;
@@ -121,7 +142,7 @@
 }
 
 .contact-email-address {
-  font-size: clamp(0.98rem, 2vw, 1.2rem);
+  font-size: clamp(0.98rem, 2vw, 1.18rem);
   font-weight: 700;
   letter-spacing: -0.015em;
   overflow-wrap: anywhere;
@@ -129,7 +150,7 @@
 
 .contact-copy-wrap {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: inline-flex;
   justify-content: center;
 }
@@ -173,7 +194,7 @@
     transform 220ms var(--ease-spring);
 }
 
-/* Principle 18: Peak-End Rule — delightful pastel sparkle burst on copy */
+/* Pastel sparkle burst on copy */
 .copy-burst {
   position: absolute;
   inset: 50% auto auto 50%;
@@ -228,7 +249,7 @@
   );
 }
 
-/* Principle 1: Exaggeration — unmissable error shake & red pulse */
+/* Error shake & red pulse */
 .contact-copy-btn.is-error {
   color: #991b1b;
   border-color: rgba(220, 38, 38, 0.72);
@@ -306,6 +327,7 @@
   font-weight: 700;
   text-decoration: none;
   border-radius: var(--radius-pill);
+  corner-shape: var(--corner-soft);
   color: var(--text-primary);
   background: linear-gradient(
     145deg,
@@ -341,8 +363,24 @@ a.social-pill:active {
   .contact-email-card {
     flex-direction: column;
     align-items: stretch;
-    text-align: left;
-    padding: var(--space-5);
+    text-align: center;
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .contact-email-link {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 100%;
+  }
+
+  .contact-email-address {
+    max-width: 100%;
+    font-size: clamp(0.84rem, 3.8vw, var(--type-ui));
+    overflow-wrap: break-word;
+    word-break: normal;
   }
 
   .contact-copy-wrap,
@@ -350,9 +388,38 @@ a.social-pill:active {
     width: 100%;
   }
 
+  .social-list {
+    width: 100%;
+  }
+
+  .social-pill {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+
   .contact-orb-1,
   .contact-orb-2,
   .contact-orb-3 {
-    opacity: 0.42;
+    opacity: 0.36;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-email-card {
+    padding: var(--space-4) var(--space-3);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .contact-email-card,
+  .social-pill {
+    background: var(--surface-card-strong);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--hairline-strong);
+  }
+
+  .contact-email-card::before {
+    content: none;
   }
 }

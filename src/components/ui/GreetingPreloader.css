@@ -1,0 +1,62 @@
+.greeting-preloader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-ivory);
+  color: var(--text-primary);
+  pointer-events: auto;
+  will-change: transform, opacity;
+  border-bottom: 1px solid var(--hairline);
+  box-shadow: 0 24px 60px -20px rgba(27, 34, 52, 0.18);
+}
+
+.greeting-preloader.is-fullpage {
+  position: fixed;
+  inset: 0;
+  z-index: 11000;
+}
+
+.greeting-preloader:not(.is-fullpage) {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+}
+
+.greeting-preloader-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.greeting-preloader-slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: min(86vw, 320px);
+  height: 72px;
+  overflow: visible;
+}
+
+.greeting-preloader-word {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.greeting-preloader-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}

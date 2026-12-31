@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { contactData } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
+import GlareHover from './GlareHover';
+import VenomButton from './VenomButton';
 import './Contact.css';
 
 function MailIcon() {
@@ -114,7 +116,22 @@ export default function Contact() {
   const [copyState, setCopyState] = useState('idle');
   const [errorKey, setErrorKey] = useState(0);
   const timerRef = useRef(0);
+  const cardRef = useRef(null);
   const [ref, isVisible] = useReveal();
+
+  const forwardGlareEvent = useCallback((type, event) => {
+    const glareEl = cardRef.current?.querySelector('.contact-email-glare');
+    if (!glareEl || typeof PointerEvent !== 'function') return;
+    glareEl.dispatchEvent(
+      new PointerEvent(type, {
+        bubbles: false,
+        clientX: event.clientX,
+        clientY: event.clientY,
+        pointerId: event.pointerId,
+        pointerType: event.pointerType,
+      }),
+    );
+  }, []);
 
   const copied = copyState === 'copied';
   const copyFailed = copyState === 'error';
@@ -123,7 +140,7 @@ export default function Contact() {
     return () => window.clearTimeout(timerRef.current);
   }, []);
 
-  const handleCopyEmail = async () => {
+  const handleCopyEmail = useCallback(async () => {
     window.clearTimeout(timerRef.current);
     // Instant optimistic feedback (<400ms Doherty Threshold)
     setCopyState('copied');
@@ -154,7 +171,7 @@ export default function Contact() {
       setErrorKey((k) => k + 1);
       timerRef.current = window.setTimeout(() => setCopyState('idle'), 2600);
     }
-  };
+  }, []);
 
   return (
     <section id="contact" className="section contact-section" aria-labelledby="contact-heading">
@@ -163,13 +180,35 @@ export default function Contact() {
           ref={ref}
           className={`contact-content reveal${isVisible ? ' is-visible' : ''}`}
         >
-          <span className="section-eyebrow">{contactData.eyebrow}</span>
           <h2 id="contact-heading" className="section-title contact-heading">
             {contactData.heading}
           </h2>
           <p className="contact-description">{contactData.description}</p>
 
-          <div className="contact-email-card glass-surface">
+          <div
+            ref={cardRef}
+            className="contact-email-card glass-surface"
+            onPointerEnter={(e) => forwardGlareEvent('pointerenter', e)}
+            onPointerLeave={(e) => forwardGlareEvent('pointerleave', e)}
+          >
+            <GlareHover
+              width="100%"
+              height="100%"
+              background="transparent"
+              borderRadius="var(--radius-xl)"
+              borderColor="transparent"
+              glareColor="#ffffff"
+              glareOpacity={0.55}
+              glareAngle={-45}
+              glareSize={30}
+              softness={0.65}
+              variant="streak"
+              blendMode="screen"
+              rimGlint={true}
+              mode="hover"
+              transitionDuration={650}
+              className="contact-email-glare"
+            />
             <a href={`mailto:${contactData.email}`} className="contact-email-link">
               <span className="contact-email-icon" aria-hidden="true">
                 <MailIcon />
@@ -200,9 +239,11 @@ export default function Contact() {
               >
                 Email copied!
               </span>
-              <button
+              <VenomButton
                 key={copyFailed ? `err-${errorKey}` : 'btn'}
                 type="button"
+                color="#272936"
+                sheenColor="rgba(185, 154, 255, 0.55)"
                 className={`btn btn-secondary contact-copy-btn${copied ? ' is-copied' : ''}${copyFailed ? ' is-error' : ''}`}
                 onClick={handleCopyEmail}
                 aria-label={
@@ -217,13 +258,13 @@ export default function Contact() {
                 <span>
                   {copied ? 'Copied' : copyFailed ? 'Copy Failed' : 'Copy Email'}
                 </span>
-              </button>
+              </VenomButton>
             </div>
           </div>
 
           {copyFailed && (
             <p className="contact-error-alert" role="alert">
-              Could not copy automatically — please tap the email address directly.
+              Could not copy automatically, please tap the email address directly.
             </p>
           )}
 

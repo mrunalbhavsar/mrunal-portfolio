@@ -1,0 +1,56 @@
+.venom-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.venom-wrap.is-lifted {
+  transform: translateY(-2.5px);
+}
+
+.venom-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.venom-canvas {
+  position: absolute;
+  top: -104px;
+  left: -104px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.venom-btn {
+  position: relative;
+  z-index: 1;
+  transition:
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.venom-wrap.is-lifted .venom-btn {
+  box-shadow: 0 18px 34px -14px rgba(27, 34, 52, 0.38);
+}
+
+@media (max-width: 480px) {
+  .venom-wrap {
+    width: 100%;
+  }
+
+  .venom-btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venom-wrap.is-lifted {
+    transform: none;
+  }
+}

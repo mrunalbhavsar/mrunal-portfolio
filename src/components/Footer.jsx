@@ -1,75 +1,97 @@
-import { useState } from 'react';
-import { contactData, footerData, siteMeta } from '../data/portfolioData';
-import { useReveal } from '../hooks/useReveal';
-import { SocialIcon } from './Contact';
-import './Footer.css';
+import { memo, useMemo, useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import { siteData } from '../data/site-data';
+import HalftoneWordmarkFooter from './ui/HalftoneWordmarkFooter';
 
-export default function Footer() {
-  const [windingUp, setWindingUp] = useState(false);
-  const [ref, isVisible] = useReveal();
+const FOOTER_PALETTE = {
+  background: '#e9edf5',
+  ink: '#1b2234',
+  warm: '#5f46e0',
+};
 
-  const scrollToTop = () => {
-    setWindingUp(true);
-    window.setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      setWindingUp(false);
-    }, 90);
-  };
+function Footer() {
+  const curtainRef = useRef(null);
+  const reduceMotion = useReducedMotion();
 
-  const activeSocials = contactData.socialLinks.filter((social) => social.url);
+  const { scrollYProgress } = useScroll({
+    target: curtainRef,
+    offset: ['start end', 'end end'],
+  });
+
+  // Rising curtain sheet glides smoothly up over the section above it
+  const curtainY = useTransform(scrollYProgress, [0, 1], [36, 0]);
+
+  const columns = useMemo(() => {
+    const github = siteData.socials.find((s) => s.id === 'github')?.url;
+    const linkedin = siteData.socials.find((s) => s.id === 'linkedin')?.url;
+
+    return [
+      {
+        title: 'Work',
+        links: [
+          { label: 'Home', to: '/' },
+          { label: 'Projects', to: '/projects' },
+          { label: 'Lab', to: '/lab' },
+          { label: 'Playground', to: '/playground' },
+        ],
+      },
+      {
+        title: 'Explore',
+        links: [
+          { label: 'Journal', to: '/journal' },
+          { label: 'Now', to: '/now' },
+          { label: 'Uses', to: '/uses' },
+          { label: 'Achievements', to: '/achievements' },
+        ],
+      },
+      {
+        title: 'Connect',
+        className: 'hwf-col--contact',
+        links: [
+          {
+            label: siteData.contact.email,
+            href: `mailto:${siteData.contact.email}`,
+            className: 'hwf-email',
+          },
+          ...(github ? [{ label: 'GitHub', href: github, external: true }] : []),
+          ...(linkedin ? [{ label: 'LinkedIn', href: linkedin, external: true }] : []),
+          { label: 'Contact', to: '/#contact' },
+        ],
+      },
+    ];
+  }, []);
 
   return (
-    <footer className="footer">
-      <div className="container">
-        <div
-          ref={ref}
-          className={`footer-shell glass-surface reveal${isVisible ? ' is-visible' : ''}`}
-        >
-          <div className="footer-brand-block">
-            <a href="#home" className="footer-brand">
-              {siteMeta.brandName}
-            </a>
-            <p className="footer-closing">{footerData.closing}</p>
-          </div>
-
-          <div className="footer-actions">
-            {activeSocials.length > 0 && (
-              <ul className="footer-socials" aria-label="Social media links">
-                {activeSocials.map((social) => (
-                  <li key={social.id}>
-                    <a
-                      href={social.url}
-                      className="footer-social-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                    >
-                      <SocialIcon id={social.id} />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <button
-              type="button"
-              className={`btn btn-secondary footer-top-btn${windingUp ? ' is-winding-up' : ''}`}
-              onClick={scrollToTop}
-              aria-label="Back to top"
-            >
-              <span>Back to top</span>
-              <span className="footer-top-arrow" aria-hidden="true">↑</span>
-            </button>
-          </div>
-        </div>
-
-        <p
-          className={`footer-copy reveal${isVisible ? ' is-visible' : ''}`}
-          style={{ '--reveal-delay': '60ms' }}
-        >
-          &copy; {siteMeta.copyrightYear} {siteMeta.brandName}. All rights reserved.
-        </p>
-      </div>
-    </footer>
+    <div ref={curtainRef} className="footer-parallax-curtain">
+      <motion.div
+        className="footer-parallax-sheet"
+        style={
+          reduceMotion
+            ? undefined
+            : {
+                y: curtainY,
+                willChange: 'transform',
+              }
+        }
+      >
+        <HalftoneWordmarkFooter
+          wordmark="mrunal"
+          label={siteData.meta.brandName}
+          meta={`©${siteData.meta.copyrightYear} · ${siteData.owner.location}`}
+          description={siteData.meta.closingLine}
+          columns={columns}
+          preset="paper"
+          palette={FOOTER_PALETTE}
+          dotGap={6}
+          radius={90}
+          crop={0.18}
+          grain={0.32}
+          fontWeight={800}
+          height="clamp(440px, 42vw, 540px)"
+        />
+      </motion.div>
+    </div>
   );
 }
+
+export default memo(Footer);

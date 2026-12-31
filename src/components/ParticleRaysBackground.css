@@ -1,0 +1,30 @@
+.rays-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.rays-bg--fallback {
+  background: radial-gradient(
+    ellipse 75% 58% at 50% 0%,
+    rgba(95, 70, 224, 0.24) 0%,
+    rgba(107, 143, 201, 0.16) 45%,
+    transparent 80%
+  );
+}
+
+/* Keep all page sections cleanly above the ParticleRays backdrop */
+#main-content,
+.footer {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 760px) {
+  .rays-bg {
+    opacity: 0.9;
+  }
+}

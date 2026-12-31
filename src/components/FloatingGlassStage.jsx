@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import './FloatingGlassStage.css';
 
 /**
@@ -195,7 +195,7 @@ const BUBBLES = [
   },
 ];
 
-export default function FloatingGlassStage() {
+function FloatingGlassStage() {
   const itemRefs = useRef([]);
 
   useEffect(() => {
@@ -354,3 +354,5 @@ export default function FloatingGlassStage() {
     </div>
   );
 }
+
+export default memo(FloatingGlassStage);

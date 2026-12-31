@@ -1,9 +1,10 @@
 .education-section {
   position: relative;
+  scroll-margin-top: calc(var(--nav-offset) + 12px);
 }
 
 .education-header {
-  max-width: 980px;
+  max-width: 100%;
   margin-inline: auto;
 }
 
@@ -11,24 +12,41 @@
   margin-top: var(--space-1);
 }
 
-/* Interactive AgentRelay + live detail card */
+.education-tech-heading-wrap {
+  display: block;
+  width: 100%;
+  height: clamp(86px, 11vw, 128px);
+}
+
+@media (min-width: 769px) {
+  .education-tech-heading-wrap {
+    margin-left: -16px;
+    width: calc(100% + 16px);
+  }
+}
+
+/* Interactive AgentRelay + live liquid-glass detail card */
 .education-relay-layout {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(var(--space-6), 4.5vw, var(--space-8));
+  gap: clamp(var(--space-6), 5vw, 4.5rem);
   align-items: center;
-  max-width: 980px;
+  max-width: 100%;
   margin-inline: auto;
+  margin-top: var(--space-6);
 }
 
 .education-relay-col {
   display: flex;
   justify-content: flex-start;
-  padding-bottom: var(--space-4);
+  min-width: 0;
+  width: 100%;
+  padding-bottom: var(--space-2);
 }
 
 .education-detail-col {
   min-width: 0;
+  width: 100%;
 }
 
 .education-card--lavender {
@@ -48,9 +66,9 @@
 }
 
 .education-card {
-  padding: var(--space-6);
+  padding: clamp(1.6rem, 3.5vw, 2.4rem);
   border-radius: var(--radius-xl);
-  border-color: rgba(var(--item-rgb), 0.6);
+  border: 1px solid rgba(var(--item-rgb), 0.36);
   background:
     radial-gradient(
       circle at 90% 12%,
@@ -59,12 +77,12 @@
     ),
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.78) 0%,
-      rgba(255, 255, 255, 0.46) 100%
+      rgba(255, 255, 255, 0.8) 0%,
+      rgba(255, 255, 255, 0.48) 100%
     );
   box-shadow:
-    0 24px 52px -18px rgba(var(--item-rgb), 0.32),
-    0 6px 16px -6px rgba(42, 40, 62, 0.08),
+    0 24px 52px -18px rgba(var(--item-rgb), 0.34),
+    0 6px 18px -6px rgba(42, 40, 62, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 1);
 }
 
@@ -124,7 +142,7 @@
   font-weight: 700;
   border-radius: var(--radius-pill);
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.74);
+  background: var(--surface-card);
   border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow: 0 4px 12px -6px rgba(42, 40, 62, 0.14);
 }
@@ -163,7 +181,7 @@
   gap: 0.55rem;
   padding: 0.52rem 1.05rem;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.82);
+  background: var(--surface-card);
   border: 1px solid rgba(255, 255, 255, 0.96);
   box-shadow: 0 8px 18px -12px rgba(var(--item-rgb), 0.72);
 }
@@ -254,7 +272,8 @@
 .edu-cert-preview {
   padding: var(--space-4);
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.62);
+  corner-shape: var(--corner-squircle);
+  background: var(--surface-card);
   border: 1px solid rgba(255, 255, 255, 0.92);
 }
 
@@ -263,16 +282,23 @@
   width: 100%;
   aspect-ratio: 16 / 11;
   border-radius: var(--radius-sm);
+  corner-shape: var(--corner-squircle);
   overflow: hidden;
-  background: #f5f3ef;
+  background: var(--color-60-soft);
   border: 1px solid rgba(30, 32, 40, 0.08);
 }
 
-.edu-cert-frame {
+.edu-cert-frame,
+.edu-cert-img {
   width: 100%;
   height: 100%;
   border: 0;
   display: block;
+}
+
+.edu-cert-img {
+  object-fit: contain;
+  background: #f5f6f8;
 }
 
 .edu-cert-enlarge-overlay {
@@ -298,7 +324,7 @@
   font-weight: 700;
   border-radius: var(--radius-pill);
   color: var(--text-primary);
-  background: rgba(255, 255, 255, 0.92);
+  background: var(--surface-card);
   border: 1px solid rgba(255, 255, 255, 1);
   box-shadow: 0 8px 20px -8px rgba(30, 32, 40, 0.28);
 }
@@ -337,6 +363,7 @@
   height: min(88svh, 760px);
   padding: var(--space-5);
   border-radius: var(--radius-xl);
+  corner-shape: var(--corner-squircle);
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.94) 0%,
@@ -379,6 +406,34 @@
   gap: var(--space-2);
 }
 
+.cert-lightbox-frame-wrap {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-squircle);
+  overflow: hidden;
+  background: var(--bg-ivory-soft);
+  border: 1px solid rgba(30, 32, 40, 0.08);
+}
+
+.cert-lightbox-frame,
+.cert-lightbox-img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  border: 0;
+  display: block;
+}
+
+.cert-lightbox-img {
+  object-fit: contain;
+  background: #f5f6f8;
+}
+
 .cert-close-btn {
   display: grid;
   place-items: center;
@@ -387,14 +442,14 @@
   padding: 0;
   border-radius: 50%;
   border: 1px solid rgba(30, 32, 40, 0.12);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--surface-card);
   color: var(--text-primary);
   cursor: pointer;
   transition: transform 180ms var(--ease-spring), background-color 160ms var(--ease-out);
 }
 
 .cert-close-btn:hover {
-  background: #ffffff;
+  background: var(--surface-card-strong);
   transform: scale(1.06);
 }
 
@@ -420,34 +475,58 @@
 
 @media (max-width: 860px) {
   .education-relay-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-6);
+    margin-top: var(--space-5);
   }
 
   .education-relay-col {
     justify-content: center;
+    padding-bottom: var(--space-2);
   }
 }
 
 @media (max-width: 640px) {
-  .education-focus-heading .focus-word {
-    font-size: clamp(2rem, 8.2vw, 2.7rem);
+  .education-tech-heading-wrap {
+    height: clamp(78px, 21vw, 102px);
   }
 
   .education-card {
     padding: 1.25rem;
+    border-radius: var(--radius-lg);
   }
 
   .education-card-row {
     align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .education-institution {
-    font-size: 1.25rem;
+    font-size: 1.15rem;
+    overflow-wrap: break-word;
+  }
+
+  .education-qualification {
+    overflow-wrap: break-word;
+  }
+
+  .education-highlight {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .edu-expand-btn {
+    width: 44px;
+    height: 44px;
   }
 
   .edu-cert-frame-wrap {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1920 / 1357;
+  }
+
+  .edu-cert-enlarge-pill {
+    display: none;
   }
 
   .cert-lightbox {

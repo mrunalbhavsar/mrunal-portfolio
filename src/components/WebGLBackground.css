@@ -1,0 +1,27 @@
+.webgl-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.68;
+}
+
+.webgl-bg canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Keep all page sections cleanly above the WebGL backdrop */
+#main-content,
+.footer {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 760px) {
+  .webgl-bg {
+    opacity: 0.42;
+  }
+}

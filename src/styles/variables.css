@@ -1,85 +1,99 @@
 /*
- * Mrunal Bhavsar Portfolio — Liquid Glassmorphism Design Tokens
- * Soft off-white / warm ivory canvas with glossy pastel liquid glass.
+ * Mrunal Bhavsar Portfolio — 60-30-10 Light Design System
+ * 60% Alabaster Base (#f3f1ed) · 30% Frost Slate (#1b2234 / #d8e1ef) · 10% Iris Accent (#5f46e0)
  */
 
 :root {
-  /* Soft ivory / warm off-white canvas */
-  --bg-ivory: #faf8f5;
-  --bg-ivory-warm: #f3efe9;
-  --bg-ivory-soft: #f7f4ef;
+  /* 60% Dominant: Calm light alabaster base */
+  --bg-ivory: #f3f1ed;
+  --bg-ivory-soft: #eef0f5;
+  --bg-ivory-warm: #e4e9f2;
+  --surface-card: rgba(250, 251, 254, 0.62);
+  --surface-card-strong: rgba(252, 253, 255, 0.84);
 
-  /* Charcoal typography */
-  --text-primary: #1e2028;
-  --text-secondary: #4e5363;
-  --text-muted: #6c7282;
+  /* 30% Secondary: Cool frost slate ink & structural tone */
+  --frost-slate: #d8e1ef;
+  --frost-slate-rgb: 216, 225, 239;
+  --text-primary: #1b2234;
+  --text-secondary: #434d63;
+  --text-muted: #525d75;
 
-  /* Primary decorative pastel palette */
-  --pastel-lavender: #b99aff;
-  --pastel-sky: #82d5f4;
-  --pastel-pink: #ff9fcb;
-  --pastel-mint: #91e2c4;
-  --pastel-peach: #ffd09a;
+  /* 10% Accent: Deep Iris (focused CTAs, links, active states, highlights) */
+  --accent: #5f46e0;
+  --accent-soft: #8a78f0;
+  --accent-rgb: 95, 70, 224;
+  --accent-tint: rgba(95, 70, 224, 0.12);
+  --accent-border: rgba(95, 70, 224, 0.36);
 
-  /* RGB helpers for layered glass transparency */
-  --rgb-lavender: 185, 154, 255;
-  --rgb-sky: 130, 213, 244;
-  --rgb-pink: 255, 159, 203;
-  --rgb-mint: 145, 226, 196;
-  --rgb-peach: 255, 208, 154;
+  /* Unify legacy pastel aliases onto the 3-color 60-30-10 palette */
+  --pastel-lavender: #7c67e8;
+  --pastel-sky: #6b8fc9;
+  --pastel-pink: #7c67e8;
+  --pastel-mint: #6b8fc9;
+  --pastel-peach: #9bb0d4;
+  --rgb-lavender: 124, 103, 232;
+  --rgb-sky: 107, 143, 201;
+  --rgb-pink: 124, 103, 232;
+  --rgb-mint: 107, 143, 201;
+  --rgb-peach: 155, 176, 212;
 
-  /* Liquid glass surface tokens */
-  --glass-bg: rgba(255, 255, 255, 0.56);
-  --glass-bg-strong: rgba(255, 255, 255, 0.72);
-  --glass-bg-subtle: rgba(255, 255, 255, 0.38);
-  --glass-border: rgba(255, 255, 255, 0.88);
-  --glass-border-soft: rgba(30, 32, 40, 0.06);
-  --glass-blur: blur(22px) saturate(160%);
-  --glass-blur-soft: blur(14px) saturate(145%);
+  /* Glass surface tokens (translucent so ParticleRays stay clearly visible) */
+  --glass-bg: var(--surface-card);
+  --glass-bg-strong: var(--surface-card-strong);
+  --glass-bg-subtle: rgba(244, 247, 252, 0.44);
+  --glass-border: rgba(27, 34, 52, 0.1);
+  --glass-border-soft: rgba(27, 34, 52, 0.07);
+  --glass-blur: blur(18px) saturate(135%);
+  --glass-blur-soft: blur(12px) saturate(125%);
 
   --glass-shadow:
-    0 18px 44px -18px rgba(42, 40, 62, 0.14),
-    0 4px 14px -4px rgba(42, 40, 62, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.35);
-
+    0 12px 32px -18px rgba(27, 34, 52, 0.14),
+    0 2px 8px -2px rgba(27, 34, 52, 0.06);
   --glass-shadow-hover:
-    0 28px 56px -18px rgba(42, 40, 62, 0.19),
-    0 8px 20px -6px rgba(42, 40, 62, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+    0 20px 44px -18px rgba(27, 34, 52, 0.18),
+    0 4px 12px -4px rgba(95, 70, 224, 0.16);
 
-  /* Typography */
+  /* Single clean typeface */
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto,
     Helvetica, Arial, sans-serif;
 
-  /* Layout */
-  --container-max: 1120px;
-  --nav-offset: 92px;
+  /* STRICT 3-SIZE TYPE SCALE */
+  --type-display: clamp(40px, 6vw, 76px);
+  --type-body: 17px;
+  --type-ui: 15px;
 
-  /* Spacing scale */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-8: 3rem;
-  --space-10: 4.5rem;
-  --space-12: 6.5rem;
+  /* 12-column grid layout */
+  --container-max: 1280px;
+  --grid-gutter: 24px;
+  --nav-offset: 88px;
+  --hairline: rgba(27, 34, 52, 0.1);
+  --hairline-strong: rgba(27, 34, 52, 0.18);
 
-  /* Radii */
+  /* Strict spacing scale (4 / 8 / 16 / 24 / 32 / 48 / 64 / 96 / 128) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 96px;
+  --space-12: 128px;
+
+  /* Consistent refined border radius system */
+  --corner-squircle: superellipse(1.5);
+  --corner-soft: superellipse(1.5);
   --radius-sm: 10px;
   --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-xl: 32px;
+  --radius-lg: 22px;
+  --radius-xl: 26px;
   --radius-pill: 9999px;
 
-  /* Motion */
+  /* Unified motion curve (no bouncy gimmicks) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.64, 0, 0.78, 0);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --transition-fast: 160ms var(--ease-out);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 200ms var(--ease-out);
   --transition-base: 260ms var(--ease-out);
-  --transition-slow: 300ms var(--ease-out);
+  --transition-slow: 420ms var(--ease-out);
 }

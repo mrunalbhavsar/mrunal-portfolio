@@ -1,0 +1,234 @@
+.works-wheel-track {
+  position: relative;
+  width: 100%;
+}
+
+.works-wheel-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: transparent;
+}
+
+.works-wheel__stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.works-wheel__drum {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.works-wheel__card {
+  position: absolute;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  outline: none;
+}
+
+.works-wheel__face {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 22px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(27, 34, 52, 0.1);
+  box-shadow: 0 24px 52px -18px rgba(27, 34, 52, 0.24);
+  transition: box-shadow 220ms var(--ease-out), border-color 220ms var(--ease-out);
+}
+
+.works-wheel__card:hover .works-wheel__face,
+.works-wheel__card:focus-visible .works-wheel__face {
+  border-color: var(--accent);
+  box-shadow: 0 28px 56px -18px rgba(95, 70, 224, 0.36);
+}
+
+.works-wheel__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.works-wheel__ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  pointer-events: none;
+  padding: 0 24px;
+  will-change: opacity, transform;
+}
+
+.works-wheel__ring-heading {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  color: var(--text-primary);
+}
+
+.works-wheel__hint {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.works-wheel__active-info {
+  position: absolute;
+  top: 50%;
+  left: clamp(24px, 5vw, 72px);
+  transform: translateY(-50%);
+  max-width: min(29%, 320px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.works-wheel__active-count {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.works-wheel__active-title {
+  margin: 0;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.works-wheel__active-desc {
+  margin: 4px 0 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.works-wheel__index {
+  position: absolute;
+  top: 50%;
+  right: clamp(20px, 4vw, 56px);
+  transform: translateY(-50%);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 4;
+}
+
+.works-wheel__index-btn {
+  padding: 5px 12px;
+  font: inherit;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+
+.works-wheel__index-btn:hover {
+  color: var(--text-primary);
+  background: rgba(216, 225, 239, 0.55);
+}
+
+.works-wheel__index-btn.is-active {
+  color: var(--accent);
+  font-weight: 700;
+  background: var(--accent-tint);
+}
+
+.works-wheel__mobile-bar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .works-wheel__stage {
+    top: 48px;
+    bottom: 120px;
+  }
+
+  .works-wheel__ring-heading {
+    font-size: clamp(1.75rem, 7.6vw, 2.2rem);
+  }
+
+  .works-wheel__active-info,
+  .works-wheel__index {
+    display: none;
+  }
+
+  .works-wheel__mobile-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-inline: 20px;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  .works-wheel__mobile-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .works-wheel__mobile-title {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--text-primary);
+  }
+
+  .works-wheel__mobile-desc {
+    margin: 0 auto;
+    max-width: 34ch;
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+
+  .works-wheel__mobile-hint {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-align: center;
+  }
+}
