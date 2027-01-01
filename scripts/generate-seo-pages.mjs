@@ -58,6 +58,22 @@ const ROUTES = [
     ],
   },
   {
+    route: '/projects/kanchipuram-saree-heritage',
+    title: 'Kanchipuram Saree Heritage — Case Study | Mrunal Bhavsar',
+    description:
+      'An interactive heritage storytelling website celebrating Kanchipuram silk sarees with a 3D welcome doorway animation and circular collection gallery.',
+    heading: 'Kanchipuram Saree Heritage — Case Study',
+    body: 'An interactive heritage storytelling website celebrating Kanchipuram silk sarees, featuring a 3D welcome doorway animation, silk-making journey, circular collection gallery, and legacy showcase. Live demo: https://kanchipuram-saree-heritage.vercel.app',
+    breadcrumbs: [
+      { name: 'Home', item: `${SITE_URL}/` },
+      { name: 'Projects', item: `${SITE_URL}/projects` },
+      {
+        name: 'Kanchipuram Saree Heritage',
+        item: `${SITE_URL}/projects/kanchipuram-saree-heritage`,
+      },
+    ],
+  },
+  {
     route: '/lab',
     title: 'Lab | Mrunal Bhavsar',
     description:

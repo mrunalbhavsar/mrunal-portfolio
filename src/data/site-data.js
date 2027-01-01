@@ -144,6 +144,19 @@ export const siteData = {
       liveDemoUrl: 'https://chicken-dum-biryani-3d.vercel.app',
       viewProjectUrl: '',
     },
+    {
+      id: 'kanchipuram-saree-heritage',
+      index: 'Project 04',
+      title: 'Kanchipuram Saree Heritage',
+      category: 'Creative Web Development',
+      accent: 'peach',
+      description:
+        'An interactive heritage storytelling website celebrating Kanchipuram silk sarees, featuring a 3D welcome doorway animation, silk-making journey, circular collection gallery, and legacy showcase.',
+      tech: [],
+      image: '',
+      liveDemoUrl: 'https://kanchipuram-saree-heritage.vercel.app',
+      viewProjectUrl: '',
+    },
   ],
 
   education: [
