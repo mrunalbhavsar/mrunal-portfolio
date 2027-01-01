@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react';
-import { siteData } from '../data/site-data';
+import { applyRouteSeo, DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '../utils/seo';
 import Hero from '../components/Hero';
 import ScrollScene from '../components/ScrollScene';
 import ContactParallaxStage from '../components/ContactParallaxStage';
@@ -23,11 +23,11 @@ function SectionFallback({ id, minHeight }) {
 
 export default function HomePage() {
   useEffect(() => {
-    document.title = siteData.meta.title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) {
-      meta.setAttribute('content', siteData.meta.description);
-    }
+    applyRouteSeo({
+      title: DEFAULT_TITLE,
+      description: DEFAULT_DESCRIPTION,
+      path: '/',
+    });
   }, []);
 
   return (

@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { siteData } from '../data/site-data';
+import { applyRouteSeo } from '../utils/seo';
 import './PageShell.css';
 
 export default function PageShell({
@@ -9,22 +10,25 @@ export default function PageShell({
   breadcrumbs = [],
   heading,
   subtitle,
+  robots,
+  jsonLd,
   children,
 }) {
+  const { pathname } = useLocation();
+
   useEffect(() => {
     const fullTitle = title
       ? `${title} | ${siteData.meta.brandName}`
       : siteData.meta.title;
-    document.title = fullTitle;
-
-    let meta = document.querySelector('meta[name="description"]');
-    if (!meta) {
-      meta = document.createElement('meta');
-      meta.setAttribute('name', 'description');
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute('content', description || siteData.meta.description);
-  }, [title, description]);
+    applyRouteSeo({
+      title: fullTitle,
+      description: description || siteData.meta.description,
+      path: pathname,
+      robots,
+      breadcrumbs,
+      jsonLd,
+    });
+  }, [title, description, pathname, robots, breadcrumbs, jsonLd]);
 
   return (
     <section className="page-shell" aria-labelledby="page-shell-heading">

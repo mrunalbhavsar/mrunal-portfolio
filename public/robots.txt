@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mrunalbhavsar.vercel.app/sitemap.xml

@@ -9,6 +9,7 @@ export default function NotFoundPage() {
       description="The page you requested does not exist."
       heading="Page not found"
       subtitle="This route does not exist."
+      robots="noindex, nofollow"
       breadcrumbs={[
         { label: 'Home', to: '/' },
         { label: '404' },
